@@ -1,0 +1,402 @@
+% ============================================================
+% equations_appendix.tex — Extended Mathematical Derivations
+% ============================================================
+
+\section*{Appendix A: Extended Mathematical Derivations}
+\addcontentsline{toc}{section}{Appendix A: Extended Mathematical Derivations}
+\label{app:math}
+
+\subsection*{A.1 Reaction-Diffusion PDE — Full Derivation}
+
+The reaction-diffusion system governing anomalous tissue propagation is:
+
+\begin{equation}
+  \pderiv{u}{t} = \diffcoeff \nabla^2 u + \reacfn,
+  \quad (\vx,t) \in \imgdomain \times [0,T]
+  \label{eq:app_rd_full}
+\end{equation}
+
+with Neumann boundary conditions $\partial u/\partial \mathbf{n} = 0$ on $\partial\imgdomain$,
+enforcing zero-flux at the image boundary. The Laplacian $\nabla^2 u$ is
+discretised on a 2-D Cartesian grid using the five-point stencil:
+
+\begin{equation}
+  \nabla^2 u_{i,j} \approx \frac{u_{i+1,j} + u_{i-1,j} + u_{i,j+1} + u_{i,j-1} - 4u_{i,j}}{\Delta x^2}
+\end{equation}
+
+The Fisher–KPP logistic reaction term is:
+\begin{equation}
+  \reacfn = \rho u \left(1 - \frac{u}{K}\right)
+\end{equation}
+
+where $\rho \in \reals^+$ is the proliferation rate and $K$ the carrying capacity.
+The system is evolved for $n_t$ time steps via an explicit Euler scheme with
+adaptive step size $\Delta t \leq \Delta x^2 / (2\diffcoeff)$.
+
+The diffusion front velocity $v_f$ is estimated as:
+
+\begin{equation}
+  v_f = 2\sqrt{\diffcoeff \rho}
+  \label{eq:app_front_vel}
+\end{equation}
+
+A high $v_f$ is characteristic of rapidly infiltrative lesions (e.g., high-grade glioma),
+whereas compact lesions (e.g., meningioma, pituitary adenoma) exhibit low $v_f$.
+
+\subsection*{A.2 Diffusion Energy Functional}
+
+The total diffusion energy $\mathcal{E}_d$ measures the spatial gradient
+intensity of the diffusion field:
+
+\begin{equation}
+  \mathcal{E}_d = \int_{\imgdomain} \norm{\nabla u}^2 \, d\imgdomain
+  \approx \sum_{i,j} \left[ \left(\frac{u_{i+1,j}-u_{i,j}}{\Delta x}\right)^2
+  + \left(\frac{u_{i,j+1}-u_{i,j}}{\Delta y}\right)^2 \right] \Delta x \Delta y
+  \label{eq:app_energy}
+\end{equation}
+
+This integral is dominated by steep spatial transitions in the diffusion field,
+corresponding to tissue boundaries and infiltration fronts.
+
+\subsection*{A.3 Fractal Geometry — Box-Counting Dimension}
+
+The box-counting dimension $\fracDim$ is defined as the Minkowski–Bouligand
+limit:
+
+\begin{equation}
+  \fracDim = \lim_{\varepsilon \to 0} \frac{\log N(\varepsilon)}{\log(1/\varepsilon)}
+  \label{eq:app_fractal}
+\end{equation}
+
+where $N(\varepsilon)$ is the number of $\varepsilon$-boxes required to cover the
+support of the binarised image structure. Numerically:
+
+\begin{equation}
+  \fracDim \approx -\frac{\Delta \log N}{\Delta \log \varepsilon}
+  = -\frac{d \log N(\varepsilon)}{d \log \varepsilon}\bigg|_{\varepsilon \to 0}
+\end{equation}
+
+This slope is estimated via linear regression of $\log N$ vs.\ $\log(1/\varepsilon)$
+across box scales $\varepsilon \in \{2^1, 2^2, \ldots, 2^{\lfloor\log_2 N_{\mathrm{img}}\rfloor}\}$.
+
+\subsection*{A.4 Lacunarity}
+
+Lacunarity $\lacu$ measures the degree of translational invariance (gap
+distribution) of a fractal structure. For a sliding box of size $r$:
+
+\begin{equation}
+  \lacu(r) = \frac{\mathbb{E}[Q^2(r)]}{\bigl[\mathbb{E}[Q(r)]\bigr]^2} - 1
+  \label{eq:app_lacu}
+\end{equation}
+
+where $Q(r)$ is the mass (pixel count) in a box of side $r$. High lacunarity
+indicates heterogeneous, gap-rich spatial distributions; low lacunarity
+indicates homogeneous, gap-free spatial distributions. These properties
+distinguish diffuse infiltrative tumors from well-demarcated compact tumors.
+
+\subsection*{A.5 Entropy Formulations}
+
+\paragraph{Shannon Entropy.}
+\begin{equation}
+  \Hshan = -\sum_{k=0}^{K-1} p_k \log_2 p_k
+  \label{eq:app_shannon}
+\end{equation}
+
+where $p_k$ is the normalised frequency of grey level $k$ in the image histogram.
+
+\paragraph{Rényi Entropy.}
+\begin{equation}
+  \Hren = \frac{1}{1-q} \log_2\!\left(\sum_{k=0}^{K-1} p_k^q\right), \quad q \neq 1, \; q > 0
+  \label{eq:app_renyi}
+\end{equation}
+
+For $q \to 1$, $\Hren \to \Hshan$. The parameter $q$ controls sensitivity to the
+probability distribution tail; values $q < 1$ emphasise rare intensity values
+(low-density abnormal regions), while $q > 1$ emphasise dominant intensity
+clusters. Multiple $q$ values are computed: $q \in \{0.5, 1.0, 2.0, 3.0\}$.
+
+\paragraph{Tsallis Entropy.}
+\begin{equation}
+  \Hts = \frac{1}{q-1}\left(1 - \sum_{k=0}^{K-1} p_k^q\right), \quad q \neq 1
+  \label{eq:app_tsallis}
+\end{equation}
+
+Tsallis entropy is a non-extensive generalisation that captures multi-fractal
+behaviour and long-range correlations in the intensity distribution —
+phenomena observed in tumorous tissue with heterogeneous microstructure.
+
+\subsection*{A.6 Persistent Homology}
+
+Given a filtration $\{K_\alpha\}_{\alpha \in \reals}$ of a cubical complex
+built on the image intensity function $f: \imgdomain \to \reals$, the
+$k$-dimensional persistence module $H_k(K_\alpha)$ tracks topological features
+(connected components $k=0$, loops $k=1$) as $\alpha$ varies.
+
+A \emph{persistence pair} $(\alpha_{\mathrm{birth}}, \alpha_{\mathrm{death}})$
+encodes the filtration values at which a homological feature appears and disappears.
+The \emph{persistence diagram} $\mathcal{D}_k$ is the multiset of all such pairs.
+
+Key summary statistics extracted from $\mathcal{D}_k$:
+
+\begin{align}
+  \topopers &= \sum_{(\alpha_b,\alpha_d) \in \mathcal{D}_k} (\alpha_d - \alpha_b)
+  \label{eq:app_totpers} \\[4pt]
+  H_{\mathrm{pers}} &= -\sum_{(\alpha_b,\alpha_d)} p_{bd} \log p_{bd},
+  \quad p_{bd} = \frac{\alpha_d - \alpha_b}{\topopers}
+  \label{eq:app_persentropy} \\[4pt]
+  P_{\max} &= \max_{(\alpha_b,\alpha_d) \in \mathcal{D}_k} (\alpha_d - \alpha_b)
+  \label{eq:app_maxpers}
+\end{align}
+
+The Betti numbers $\betti{0}$ (connected components) and $\betti{1}$ (independent
+loops) at a reference threshold $\alpha^*$ provide additional global topological
+descriptors.
+
+\subsection*{A.7 Multi-Scale Feature Fusion}
+
+The full physics feature vector is constructed by concatenation:
+
+\begin{equation}
+  \vf = \bigl[\vf_{\mathrm{diff}};\; \vf_{\mathrm{frac}};\; \vf_{\mathrm{ent}};\;
+               \vf_{\mathrm{topo}};\; \vf_{\mathrm{tex}}\bigr]
+  \in \reals^{119}
+  \label{eq:app_fusion}
+\end{equation}
+
+Prior to classification, the fused vector is standardised via a
+robust scaler that normalises to the inter-quartile range, reducing sensitivity
+to outlier images:
+
+\begin{equation}
+  \tilde{f}_j = \frac{f_j - \mathrm{median}(f_j)}{\mathrm{IQR}(f_j)}
+  \label{eq:app_robust_scale}
+\end{equation}
+
+\subsection*{A.8 Softmax Adaptive Class-Weight Learning}
+
+The class-specific fusion weight vector $\mA^c = (\alphac{D}, \alphac{F},
+\alphac{H}, \alphac{T}, \alphac{G})$ for class $c$ is derived from logistic
+regression coefficients:
+
+\begin{align}
+  \hat{\vbeta}_m^c &= \argmin_{\vbeta} \left[
+    -\sum_{i} y_i^c \log \sigma(\vbeta^\top \vx_i^{(m)})
+    + \lambda \norm{\vbeta}_1
+  \right]
+  \label{eq:app_logreg} \\[6pt]
+  w_m^c &= \frac{1}{|\hat{\vbeta}_m^c|} \sum_{k} \abs{\hat{\beta}_{mk}^c}
+  \label{eq:app_raw_weight} \\[6pt]
+  \alphac{m} &= \frac{\exp(5 w_m^c)}{\sum_{m'} \exp(5 w_{m'}^c)}
+  \label{eq:app_softmax_weight}
+\end{align}
+
+where $\vx_i^{(m)}$ is the sub-vector corresponding to module $m$, $\sigma(\cdot)$
+is the logistic sigmoid, $\lambda$ is the $L_1$ regularisation parameter, and
+the scaling factor 5 sharpens the softmax distribution to emphasise the most
+informative physics modules.
+
+This procedure is embedded within 5-fold cross-validation, and the weights
+$\alphac{m}$ are averaged across folds to yield stable estimates.
+
+\subsection*{A.9 Feature Supremacy Ranking}
+
+The supremacy score $\mathcal{S}_j$ for feature $j$ combines three complementary
+importance measures:
+
+\begin{equation}
+  \mathcal{S}_j = w_1 \cdot \hat{\phi}_j + w_2 \cdot \hat{g}_j + w_3 \cdot \hat{I}_j
+  \label{eq:app_supremacy}
+\end{equation}
+
+where $\hat{\phi}_j$ is the SHAP-normalised mean absolute impact,
+$\hat{g}_j$ is the Random Forest Gini impurity decrease normalised to
+$[0,1]$, and $\hat{I}_j$ is the mutual information $I(f_j; y)$ normalised
+to $[0,1]$. Equal weights $w_1 = w_2 = w_3 = 1/3$ are used.
+
+\subsection*{A.10 Statistical Stability Variance}
+
+The stability of the full pipeline across $K$ independent random seeds is
+quantified by:
+
+\begin{equation}
+  \sigma^2_{\mathrm{acc}} = \frac{1}{K-1} \sum_{k=1}^{K} (\mathrm{Acc}_k - \bar{\mathrm{Acc}})^2,
+  \quad \bar{\mathrm{Acc}} = \frac{1}{K}\sum_{k=1}^{K} \mathrm{Acc}_k
+  \label{eq:app_stability}
+\end{equation}
+
+A low $\sigma_{\mathrm{acc}}$ demonstrates that variability in performance is
+attributable to dataset sampling rather than algorithmic instability. Since
+the physics feature extraction is entirely deterministic, observed variance
+originates exclusively from the random-seed initialisation of the ensemble
+classifier.
+
+\subsection*{A.11 Pareto Efficiency Formulation}
+
+A method $m$ is Pareto-dominated by method $m'$ if:
+
+\begin{equation}
+  \forall k \in \{\text{accuracy, runtime, explainability}\}: \; \mu_k(m') \geq \mu_k(m),
+  \quad \exists k: \; \mu_k(m') > \mu_k(m)
+\end{equation}
+
+where $\mu_k(m)$ is the score of method $m$ on dimension $k$ (with runtime
+inverted so that faster = better). The Pareto front $\mathcal{P}$ is the set
+of non-dominated methods:
+
+\begin{equation}
+  \mathcal{P} = \left\{ m : \nexists\, m' \text{ that dominates } m \right\}
+\end{equation}
+
+\OmegaSys{} occupies $\mathcal{P}$ on the three-dimensional surface spanned by
+classification accuracy, CPU inference time, and explainability score.
+
+\bigskip
+\hrule
+\bigskip
+
+\section*{Appendix B: Pseudocode}
+\addcontentsline{toc}{section}{Appendix B: Pseudocode}
+\label{app:pseudocode}
+
+\begin{figure}[H]
+\centering
+\caption{\OmegaSys{} Feature Extraction and Omega Fusion — Pseudocode}
+\label{alg:omega_pipeline}
+\begin{minipage}{0.92\linewidth}
+\begin{lstlisting}[language=Python,
+  basicstyle=\small\ttfamily,
+  frame=single,
+  backgroundcolor=\color{NavyBlue!4},
+  xleftmargin=0.5em, xrightmargin=0.5em,
+  keywordstyle=\bfseries\color{NavyBlue},
+  commentstyle=\itshape\color{gray}]
+# Input : MRI image I (W x H), class c, learned weights alpha^c
+# Output: Omega field Omega_c(x,y), PCS score, feature vector f
+
+I = CLAHE(I)                          # contrast-limited AHE
+I = PeronaMalik(I)                    # anisotropic diffusion
+
+f_diff, M_D = SolveDiffusionPDE(I)    # Fisher-KPP, 24 features
+f_frac       = ExtractFractalFeatures(I)   # box-counting, 20 feat
+f_ent,  M_H = ExtractEntropyFeatures(I)   # S/R/T entropy, 30 feat
+f_topo, M_T = ExtractTopologicalFeatures(I) # TDA, 25 features
+f_tex,  M_G = ExtractTextureFeatures(I)   # GLCM/LBP, 20 feat
+
+f = concatenate([f_diff, f_frac, f_ent, f_topo, f_tex])  # R^119
+
+for M_m in [M_D, M_H, M_T, M_G]:     # min-max normalise
+    M_m = (M_m - M_m.min()) / (M_m.max() - M_m.min())
+
+Omega_raw = sum(alpha_c[m] * M_m for m, M_m in modules)
+Omega_c   = spatial_softmax(Omega_raw)  # sum_{x,y} = 1
+PCS       = ComputePCS({M_m})           # physics consistency
+
+return Omega_c, PCS, f
+\end{lstlisting}
+\end{minipage}
+\end{figure}
+
+\bigskip
+
+\section*{Appendix C: Parameter Tables}
+\addcontentsline{toc}{section}{Appendix C: Parameter Tables}
+\label{app:params}
+
+\begin{table}[H]
+\centering
+\caption{Hyperparameter configuration for all pipeline modules.}
+\label{tab:params}
+\small
+\begin{tabular}{llll}
+\toprule
+\textbf{Module} & \textbf{Parameter} & \textbf{Value} & \textbf{Rationale} \\
+\midrule
+Preprocessing   & CLAHE clip limit       & 2.0             & Standard MRI contrast enhancement \\
+Preprocessing   & CLAHE tile grid        & $8 \times 8$    & Local contrast normalisation \\
+Diffusion PDE   & $\diffcoeff$           & 0.10            & Moderate diffusion coefficient \\
+Diffusion PDE   & $\rho$                 & 0.05            & Slow Fisher proliferation \\
+Diffusion PDE   & $n_t$ (time steps)     & 5               & Short-horizon dynamics \\
+Fractal         & Box scales             & $2^1$–$2^6$     & Sub-image to full-image \\
+Entropy         & Rényi $q$ values       & $\{0.5, 1, 2, 3\}$ & Multi-scale sensitivity \\
+Topology        & Complex type           & Cubical          & Grid-native filtration \\
+Classification  & RF trees               & 300              & Stable importance estimates \\
+Classification  & SVM kernel             & RBF              & Best validation performance \\
+Omega CV        & $n_{\mathrm{splits}}$  & 5                & Standard cross-validation \\
+Omega           & Softmax scaling        & 5.0              & Sharpens weight distribution \\
+SHAP            & Background $n$         & 30               & KernelExplainer budget \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bigskip
+
+\section*{Appendix D: Notation Reference Table}
+\addcontentsline{toc}{section}{Appendix D: Notation Reference Table}
+\label{app:notation}
+
+\begin{table}[H]
+\centering
+\caption{Complete notation reference for \OmegaE{} mathematical formulation.}
+\label{tab:notation}
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Symbol} & \textbf{Description} & \textbf{Domain} \\
+\midrule
+$u(\vx,t)$          & Diffusion field at spatial position $\vx$ and time $t$ & $\reals^+$ \\
+$\diffcoeff$         & Isotropic diffusion coefficient                        & $\reals^+$ \\
+$\reacfn$            & Fisher–KPP logistic reaction function                  & $\reals$    \\
+$\mathcal{E}_d$      & Diffusion energy functional                            & $\reals^+$ \\
+$\fracDim$           & Box-counting fractal dimension                         & $[1,2]$     \\
+$\lacu$              & Lacunarity (gap heterogeneity)                         & $\reals^+$ \\
+$\Hshan$             & Shannon entropy                                        & $[0, \log_2 K]$ \\
+$\Hren$              & Rényi entropy of order $q$                             & $\reals^+$ \\
+$\Hts$               & Tsallis entropy of order $q$                           & $\reals^+$ \\
+$\betti{0}, \betti{1}$ & Betti numbers (connected components, loops)          & $\natnum$   \\
+$\topopers$          & Total topological persistence                          & $\reals^+$ \\
+$\physmap{m}$        & Normalised spatial map for physics module $m$          & $[0,1]^{W\times H}$ \\
+$\alphac{m}$         & Adaptive fusion weight for module $m$, class $c$       & $(0,1)$     \\
+$\Omega_c(x,y)$      & Class-adapted tumor-sensitive response field           & $[0,1]$     \\
+$\PCS$               & Physics Consistency Score                              & $[0,1]$     \\
+$\NDCI$              & NeuroDiffusion Complexity Index                        & $[0,10]$    \\
+$\mathcal{S}_j$      & Feature supremacy score for feature $j$               & $[0,1]$     \\
+$\sigma^2_{\mathrm{acc}}$ & Stability variance across random seeds            & $[0,1]$     \\
+$K$                  & Number of random-seed repetitions                      & $\natnum$   \\
+$n_c$                & Number of classes                                      & $\natnum$   \\
+$\vf \in \reals^{119}$ & Full physics feature vector                          & $\reals^{119}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bigskip
+
+\section*{Appendix E: Reproducibility Notes}
+\addcontentsline{toc}{section}{Appendix E: Reproducibility Notes}
+\label{app:repro}
+
+\paragraph{Software environment.}
+All experiments were conducted using Python~3.10+ with the following
+dependency versions: NumPy~1.26, SciPy~1.13, scikit-learn~1.5,
+scikit-image~0.22, gudhi~3.9, shap~0.45, pandas~2.2, matplotlib~3.8,
+seaborn~0.13, lightgbm~4.3, xgboost~2.0.
+
+\paragraph{Hardware.}
+No GPU hardware was used at any stage. Feature extraction, model training,
+and inference were performed exclusively on a standard multi-core \cpu{} workstation.
+Results are deterministic across any compatible \cpu{} hardware configuration.
+
+\paragraph{Data.}
+The dataset used is the publicly available Kaggle Brain Tumor MRI dataset
+(Sartaj Bhuvaji, 2020), comprising four classes: glioma, meningioma, pituitary
+adenoma, and no-tumor. Images were resized to $128 \times 128$ pixels and
+converted to 8-bit greyscale.
+
+\paragraph{Code availability.}
+All source code, figure generation scripts, and the complete pipeline are
+structured as a reproducible Python project. The entry point is:
+\begin{center}
+\code{python src/main\_pipeline.py --max\_per\_class N --run\_efficiency\_analysis}
+\end{center}
+
+Output figures and results are saved deterministically to \code{figures/}
+and \code{results/} directories respectively.

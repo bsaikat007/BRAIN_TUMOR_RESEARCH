@@ -1,0 +1,20 @@
+Metric,Value
+Total Samples,280
+Image Size (pixels),128 × 128
+Total Runtime (s),237.6
+Runtime per Image (s),0.8486
+Feature Count,119
+Best Classifier,SVM (RBF)
+Accuracy,0.6857
+Macro F1,0.6764
+AUC (macro OvR),0.8689
+Peak RAM (MB),921.1
+CPU Model,x86_64
+GPU Used,No
+CUDA Required,No
+Model File Size (KB),111.7
+Classifier Inference (ms/sample),0.382
+Explanation Method,SHAP + Physics-Group Attribution
+Number of Physics Modules,5
+Slowest Module,Feature Fusion
+Slowest Module Time (ms),97.7

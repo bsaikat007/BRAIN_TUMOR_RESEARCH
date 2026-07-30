@@ -1,0 +1,108 @@
+% ============================================================
+% figure_layouts.tex — Reusable Figure Layout Commands
+% ============================================================
+% These macros provide consistent, non-overlapping figure
+% placement throughout the manuscript.
+% ============================================================
+
+% ── Single full-width figure ────────────────────────────────
+% Usage: \figfull{path}{caption}{label}{width_fraction}
+\newcommand{\figfull}[4]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=#4\linewidth]{#1}
+    \caption{#2}
+    \label{#3}
+  \end{figure}%
+}
+
+% ── Two-panel side-by-side ──────────────────────────────────
+% Usage: \figpair{pathA}{captA}{pathB}{captB}{maincap}{label}
+\newcommand{\figpair}[6]{%
+  \begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{#1}
+      \caption{#2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{#3}
+      \caption{#4}
+    \end{subfigure}
+    \caption{#5}
+    \label{#6}
+  \end{figure}%
+}
+
+% ── Four-panel 2×2 grid ─────────────────────────────────────
+% Usage: \figfour{pA}{cA}{pB}{cB}{pC}{cC}{pD}{cD}{maincap}{label}
+\newcommand{\figfour}[9]{%
+  \begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{#1}
+      \caption{#2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{#3}
+      \caption{#4}
+    \end{subfigure}
+    \vskip 0.4em
+    \begin{subfigure}[b]{0.48\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{#5}
+      \caption{#6}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{#7}
+      \caption{#8}
+    \end{subfigure}
+    \caption{#9}
+  \end{figure}%
+}
+
+% NOTE: \figfour only takes 9 args due to LaTeX limit.
+% The label must be added manually after \figfour call when needed.
+
+% ── Wide page-spanning figure (for two-column layouts) ──────
+\newcommand{\figwide}[4]{%
+  \begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=#4\linewidth]{#1}
+    \caption{#2}
+    \label{#3}
+  \end{figure*}%
+}
+
+% ── Three-panel row ─────────────────────────────────────────
+\newcommand{\figthree}[7]{%
+  \begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.32\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{#1}
+      \caption{#2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{#3}
+      \caption{#4}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{#5}
+      \caption{#6}
+    \end{subfigure}
+    \caption{#7}
+  \end{figure}%
+}

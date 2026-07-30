@@ -1,0 +1,5 @@
+Class,NDCI,diffusion_energy,fractal_dim,entropy_global,lacunarity_mean,topo_persistence,texture_hetero
+glioma,7.919,0.04127,1.7288,4.2171,0.7343,47.4078,0.2673
+meningioma,7.93,0.02695,1.6916,4.2927,0.7443,42.0863,0.2743
+notumor,7.827,0.05153,1.6585,2.5205,2.2571,52.8235,0.2693
+pituitary,7.706,0.04025,1.7058,4.5087,0.5793,38.1882,0.2519

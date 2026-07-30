@@ -1,0 +1,86 @@
+% ============================================================
+% custom_commands.tex — NeuroDiffusion-ΩE Custom LaTeX Macros
+% ============================================================
+
+% ── Notation shorthands ─────────────────────────────────────
+\newcommand{\OmegaE}{\textsc{NeuroDiffusion-$\Omega$E}}
+\newcommand{\OmegaSys}{\textsc{NeuroDiffusion-$\Omega$}}
+\newcommand{\NDXAI}{\textsc{NeuroDiffusion-XAI}}
+\newcommand{\NDSM}{\textsc{NDSM}}
+\newcommand{\NDCI}{\textsc{NDCI}}
+\newcommand{\PCS}{\textsc{PCS}}
+
+% ── Math operators ───────────────────────────────────────────
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\softmax}{softmax}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\defeq}{\stackrel{\mathrm{def}}{=}}
+
+% ── Physics notation ─────────────────────────────────────────
+\newcommand{\diffcoeff}{D}                          % diffusion coefficient
+\newcommand{\reacfn}{R(u)}                          % reaction term
+\newcommand{\fracDim}{D_f}                          % fractal dimension
+\newcommand{\lacu}{\Lambda}                         % lacunarity
+\newcommand{\Hshan}{H_{\mathrm{Sh}}}                % Shannon entropy
+\newcommand{\Hren}{H_q^{\mathrm{R\acute{e}n}}}     % Rényi entropy
+\newcommand{\Hts}{S_q^{\mathrm{Ts}}}               % Tsallis entropy
+\newcommand{\topopers}{\Sigma_{\mathrm{pers}}}      % total persistence
+\newcommand{\betti}[1]{\beta_{#1}}                  % Betti number
+\newcommand{\physmap}[1]{\tilde{M}_{#1}}            % normalised physics map
+\newcommand{\alphac}[1]{\alpha^{c}_{#1}}            % class-wise fusion weight
+
+% ── Vector / matrix shorthands ──────────────────────────────
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vy}{\mathbf{y}}
+\newcommand{\vf}{\mathbf{f}}
+\newcommand{\mW}{\mathbf{W}}
+\newcommand{\mA}{\boldsymbol{\alpha}}
+\newcommand{\vbeta}{\boldsymbol{\beta}}
+\newcommand{\vlambda}{\boldsymbol{\lambda}}
+
+% ── Domain / sets ────────────────────────────────────────────
+\newcommand{\domain}{\mathcal{D}}
+\newcommand{\imgdomain}{\Omega_{\mathrm{img}}}
+\newcommand{\reals}{\mathbb{R}}
+\newcommand{\natnum}{\mathbb{N}}
+
+% ── Norms & inner products ───────────────────────────────────
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\inner}[2]{\left\langle #1,\, #2 \right\rangle}
+
+% ── Partial derivative convenience ──────────────────────────
+\newcommand{\pderiv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\ppderiv}[2]{\frac{\partial^{2} #1}{\partial {#2}^{2}}}
+
+% ── Highlighted equation box ─────────────────────────────────
+\newcommand{\eqbox}[1]{%
+  \fbox{\parbox{0.92\linewidth}{\vspace{2pt}\centering$\displaystyle #1$\vspace{2pt}}}%
+}
+
+% ── Colored inline code ──────────────────────────────────────
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+% ── Reviewer-safe clinical language ─────────────────────────
+\newcommand{\decisionsupport}{\textit{decision-support characterisation}}
+\newcommand{\trfmap}{\textit{tumor-sensitive response field}}
+\newcommand{\physaliency}{\textit{physics-informed saliency}}
+\newcommand{\abnoreg}{\textit{abnormality-response region}}
+
+% ── Abbreviation macros ──────────────────────────────────────
+\newcommand{\tda}{\textsc{TDA}}
+\newcommand{\pde}{\textsc{PDE}}
+\newcommand{\shap}{\textsc{SHAP}}
+\newcommand{\rf}{\textsc{RF}}
+\newcommand{\svm}{\textsc{SVM}}
+\newcommand{\xgb}{\textsc{XGBoost}}
+\newcommand{\lgbm}{\textsc{LightGBM}}
+\newcommand{\cnn}{\textsc{CNN}}
+\newcommand{\mri}{\textsc{MRI}}
+\newcommand{\clahe}{\textsc{CLAHE}}
+\newcommand{\cpu}{\textsc{CPU}}
+\newcommand{\gpu}{\textsc{GPU}}
+\newcommand{\cuda}{\textsc{CUDA}}

@@ -1,0 +1,46 @@
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: neurodiffusion_omegae_manuscript.aux
+The style file: unsrtnat.bst
+Database file #1: references.bib
+You've used 24 entries,
+            2481 wiz_defined-function locations,
+            731 strings with 8788 characters,
+and the built_in function-call counts, 9503 in all, are:
+= -- 813
+> -- 478
+< -- 16
++ -- 188
+- -- 140
+* -- 742
+:= -- 1514
+add.period$ -- 73
+call.type$ -- 24
+change.case$ -- 48
+chr.to.int$ -- 24
+cite$ -- 24
+duplicate$ -- 479
+empty$ -- 863
+format.name$ -- 176
+if$ -- 2006
+int.to.chr$ -- 1
+int.to.str$ -- 25
+missing$ -- 25
+newline$ -- 129
+num.names$ -- 72
+pop$ -- 181
+preamble$ -- 1
+purify$ -- 24
+quote$ -- 0
+skip$ -- 297
+stack$ -- 0
+substring$ -- 491
+swap$ -- 75
+text.length$ -- 3
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 165
+warning$ -- 0
+while$ -- 87
+width$ -- 0
+write$ -- 319

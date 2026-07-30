@@ -1,0 +1,157 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Deepak and Ameer(2019)]{Deepak2019}
+S.~Deepak and P.~M. Ameer.
+\newblock Brain tumor classification using deep {CNN} features via transfer
+  learning.
+\newblock \emph{Computers in Biology and Medicine}, 111:\penalty0 103345, 2019.
+
+\bibitem[Swati et~al.(2019)Swati, Zhao, Kabir, Ali, Ali, Ahmed, and
+  Lu]{Swati2019}
+Zar Nawab~Khan Swati, Qinghua Zhao, Muhammad Kabir, Farhan Ali, Zakir Ali,
+  Saeed Ahmed, and Jie Lu.
+\newblock Brain tumor classification for {MR} images using transfer learning
+  and fine-tuning.
+\newblock \emph{Computerized Medical Imaging and Graphics}, 75:\penalty0
+  34--46, 2019.
+
+\bibitem[Abiwinanda et~al.(2019)Abiwinanda, Hanif, Hesaputra, Handayani, and
+  Mengko]{Abiwinanda2019}
+Nyoman Abiwinanda, Muhammad Hanif, Satria~Tri Hesaputra, Astri Handayani, and
+  Tati Latifah~Erawati Mengko.
+\newblock Brain tumor classification using convolutional neural network.
+\newblock \emph{World Congress on Medical Physics and Biomedical Engineering},
+  pages 183--189, 2019.
+
+\bibitem[Selvaraju et~al.(2017)Selvaraju, Cogswell, Das, Vedantam, Parikh, and
+  Batra]{Selvaraju2017}
+Ramprasaath~R. Selvaraju, Michael Cogswell, Abhishek Das, Ramakrishna Vedantam,
+  Devi Parikh, and Dhruv Batra.
+\newblock {Grad-CAM}: Visual explanations from deep networks via gradient-based
+  localization.
+\newblock \emph{Proceedings of the IEEE International Conference on Computer
+  Vision}, pages 618--626, 2017.
+
+\bibitem[Lundberg and Lee(2017)]{Lundberg2017}
+Scott~M. Lundberg and Su-In Lee.
+\newblock A unified approach to interpreting model predictions.
+\newblock \emph{Advances in Neural Information Processing Systems}, 30, 2017.
+
+\bibitem[Swanson et~al.(2000)Swanson, Alvord, and Murray]{Swanson2000}
+Kristin~R. Swanson, Ellsworth~C. Alvord, and James~D. Murray.
+\newblock A quantitative model for differential motility of gliomas in grey and
+  white matter.
+\newblock \emph{Cell Proliferation}, 33\penalty0 (5):\penalty0 317--329, 2000.
+
+\bibitem[Baish and Jain(2000)]{Baish2000}
+James~W. Baish and Rakesh~K. Jain.
+\newblock Fractals and cancer.
+\newblock \emph{Cancer Research}, 60\penalty0 (14):\penalty0 3683--3688, 2000.
+
+\bibitem[Cross(1997)]{Cross1997}
+Simon~S. Cross.
+\newblock Fractals in pathology.
+\newblock \emph{Journal of Pathology}, 182\penalty0 (1):\penalty0 1--8, 1997.
+
+\bibitem[Plotnick et~al.(1996)Plotnick, Gardner, Hargrove, Prestegaard, and
+  Perlmutter]{Plotnick1996}
+Roy~E. Plotnick, Robert~H. Gardner, William~W. Hargrove, Karen Prestegaard, and
+  Martin Perlmutter.
+\newblock Lacunarity analysis: A general technique for the analysis of spatial
+  patterns.
+\newblock \emph{Physical Review E}, 53\penalty0 (5):\penalty0 5461, 1996.
+
+\bibitem[Edelsbrunner et~al.(2002)Edelsbrunner, Letscher, and
+  Zomorodian]{Edelsbrunner2002}
+Herbert Edelsbrunner, David Letscher, and Afra Zomorodian.
+\newblock Topological persistence and simplification.
+\newblock \emph{Discrete \& Computational Geometry}, 28\penalty0 (4):\penalty0
+  511--533, 2002.
+
+\bibitem[Carlsson(2009)]{Carlsson2009}
+Gunnar Carlsson.
+\newblock Topology and data.
+\newblock \emph{Bulletin of the American Mathematical Society}, 46\penalty0
+  (2):\penalty0 255--308, 2009.
+
+\bibitem[Gillies et~al.(2016)Gillies, Kinahan, and Hricak]{Gillies2016}
+Robert~J. Gillies, Paul~E. Kinahan, and Hedvig Hricak.
+\newblock Radiomics: Images are more than pictures, they are data.
+\newblock \emph{Radiology}, 278\penalty0 (2):\penalty0 563--577, 2016.
+
+\bibitem[Murray(2007)]{Murray2007}
+James~D. Murray.
+\newblock \emph{Mathematical Biology: I. An Introduction}.
+\newblock Springer, 3rd edition, 2007.
+
+\bibitem[Fisher(1937)]{Fisher1937}
+Ronald~A. Fisher.
+\newblock The wave of advance of advantageous genes.
+\newblock \emph{Annals of Eugenics}, 7\penalty0 (4):\penalty0 355--369, 1937.
+
+\bibitem[Tsallis(1988)]{Tsallis1988}
+Constantino Tsallis.
+\newblock Possible generalization of {Boltzmann}-{Gibbs} statistics.
+\newblock \emph{Journal of Statistical Physics}, 52\penalty0 (1):\penalty0
+  479--487, 1988.
+
+\bibitem[Pizer et~al.(1987)Pizer, Amburn, Austin, Cromartie, et~al.]{Pizer1987}
+Stephen~M. Pizer, E.~Philip Amburn, John~D. Austin, Robert Cromartie, et~al.
+\newblock Adaptive histogram equalization and its variations.
+\newblock \emph{Computer Vision, Graphics, and Image Processing}, 39\penalty0
+  (3):\penalty0 355--368, 1987.
+
+\bibitem[Perona and Malik(1990)]{PeronaMalik1990}
+Pietro Perona and Jitendra Malik.
+\newblock Scale-space and edge detection using anisotropic diffusion.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, 12\penalty0 (7):\penalty0 629--639, 1990.
+
+\bibitem[Mandelbrot(1983)]{Mandelbrot1983}
+Benoit~B. Mandelbrot.
+\newblock The fractal geometry of nature.
+\newblock \emph{Freeman}, 1983.
+
+\bibitem[Haralick et~al.(1973)Haralick, Shanmugam, and Dinstein]{Haralick1973}
+Robert~M. Haralick, Karthikeyan Shanmugam, and Its'hak Dinstein.
+\newblock Textural features for image classification.
+\newblock \emph{IEEE Transactions on Systems, Man, and Cybernetics},
+  SMC-3\penalty0 (6):\penalty0 610--621, 1973.
+
+\bibitem[Srinivasan and Bhuvaji(2021)]{Srinivasan2021}
+Siddharth Srinivasan and Sartaj Bhuvaji.
+\newblock Brain tumor {MRI} image classification with {Kaggle} dataset.
+\newblock \emph{Kaggle Brain Tumor MRI Dataset}, 2021.
+\newblock Dataset.
+  \url{https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri}.
+
+\bibitem[Breiman(2001)]{Breiman2001}
+Leo Breiman.
+\newblock Random forests.
+\newblock \emph{Machine Learning}, 45\penalty0 (1):\penalty0 5--32, 2001.
+
+\bibitem[Chen and Guestrin(2016)]{Chen2016}
+Tianqi Chen and Carlos Guestrin.
+\newblock {XGBoost}: A scalable tree boosting system.
+\newblock \emph{Proceedings of the 22nd ACM SIGKDD International Conference on
+  Knowledge Discovery and Data Mining}, pages 785--794, 2016.
+
+\bibitem[Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Ye, and Liu]{Ke2017}
+Guolin Ke, Qi~Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei
+  Ye, and Tie-Yan Liu.
+\newblock {LightGBM}: A highly efficient gradient boosting decision tree.
+\newblock \emph{Advances in Neural Information Processing Systems}, 30, 2017.
+
+\bibitem[Harpold et~al.(2007)Harpold, Alvord, and Swanson]{Harpold2007}
+Hannah L.~P. Harpold, Ellsworth~C. Alvord, and Kristin~R. Swanson.
+\newblock The evolution of mathematical modeling of glioma proliferation and
+  invasion.
+\newblock \emph{Journal of Neuropathology \& Experimental Neurology},
+  66\penalty0 (1):\penalty0 1--9, 2007.
+
+\end{thebibliography}

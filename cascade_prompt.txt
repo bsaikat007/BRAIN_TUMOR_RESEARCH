@@ -1,0 +1,45 @@
+NeuroDiffusion-XAI — Cascade Pipeline Runner
+=============================================
+
+This cascade prompt runs the full pipeline and automatically
+shows the final outputs when done.
+
+USAGE
+-----
+From the folder:
+  ./run_full_pipeline.sh                           # full dataset
+  ./run_full_pipeline.sh --max_per_class 100       # 100 per class
+  ./run_full_pipeline.sh --max_per_class 50 --no_supremacy
+  ./run_full_pipeline.sh --max_per_class 5 --no_sample_figs --no_supremacy --n_splits 2
+
+WHAT IT DOES
+------------
+1. Installs dependencies if needed.
+2. Runs: python3 src/main_pipeline.py "$@"
+3. Prints the pipeline exit code.
+4. Automatically displays:
+     - results/final_report.txt
+     - results/classification_summary.csv
+     - list of generated figures in figures/
+
+OUTPUT FILES
+------------
+- results/final_report.txt
+- results/classification_summary.csv
+- results/ablation_study.csv
+- results/feature_supremacy_ranking.csv
+- results/neurodiffusion_complexity_index.csv
+- figures/*.png
+
+NOTES
+-----
+- This is CPU-only; no GPU required.
+- For very large runs, consider redirecting to a log:
+      nohup ./run_full_pipeline.sh --max_per_class 200 > /tmp/run.log 2>&1 &
+- Then check later:
+      cat /tmp/run.log
+
+CREATED
+-------
+Script : run_full_pipeline.sh
+Prompt : cascade_prompt.txt
