@@ -7,10 +7,10 @@
 #   ./run_full_pipeline.sh --max_per_class 50 --no_supremacy
 # ============================================================
 
-set -e
+set -o pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
+cd "$SCRIPT_DIR" || exit 1
 
 echo "============================================================"
 echo "  NeuroDiffusion-XAI — Full Pipeline + Final Output"
@@ -19,10 +19,11 @@ echo "============================================================"
 # Install dependencies if needed
 if ! python -c "import xgboost" 2>/dev/null; then
     echo "[INFO] Installing dependencies..."
-    pip install -r requirements.txt --quiet
+    pip install -r requirements.txt --quiet || exit 1
 fi
 
-# Run pipeline and capture exit code
+# Run pipeline and capture exit code (no `set -e`: the report below must be
+# printed even when the pipeline fails, and the exit code is propagated at the end)
 python src/main_pipeline.py "$@"
 PIPELINE_EXIT=$?
 

@@ -4,23 +4,25 @@ Fuses diffusion physics, fractal, entropy, topology, and texture features.
 Handles normalization, correlation analysis, and dimensionality reduction.
 """
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-import pandas as pd
 import os
 import warnings
+
+import matplotlib.pyplot as plt
+
 warnings.filterwarnings('ignore')
 
-from sklearn.preprocessing import StandardScaler, RobustScaler
 from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
+from sklearn.preprocessing import RobustScaler
 
-from src.diffusion_physics  import extract_diffusion_features, DIFFUSION_FEATURE_NAMES
-from src.fractal_analysis   import extract_fractal_features,   FRACTAL_FEATURE_NAMES
-from src.entropy_engine     import extract_entropy_features,   ENTROPY_FEATURE_NAMES
-from src.topology_analysis  import extract_topological_features, TOPO_FEATURE_NAMES
+from src.diffusion_physics import DIFFUSION_FEATURE_NAMES, extract_diffusion_features
+from src.entropy_engine import ENTROPY_FEATURE_NAMES, extract_entropy_features
+from src.fractal_analysis import FRACTAL_FEATURE_NAMES, extract_fractal_features
+from src.topology_analysis import TOPO_FEATURE_NAMES, extract_topological_features
 
 
 # ─── Texture / Statistical Features ──────────────────────────────────────────
@@ -29,8 +31,8 @@ def extract_texture_features(image: np.ndarray) -> np.ndarray:
     20-dimensional GLCM-style statistical texture descriptors.
     Computed without deep learning; uses co-occurrence statistics.
     """
+    from scipy.stats import kurtosis, skew
     from skimage.feature import local_binary_pattern
-    from scipy.stats import skew, kurtosis
 
     img = image.astype(np.float64)
     img_norm = img / 255.0
@@ -114,7 +116,7 @@ ALL_FEATURE_NAMES = (
 
 # ─── Single-Image Full Feature Extraction ────────────────────────────────────
 def extract_all_features(image: np.ndarray,
-                          diffusion_result: dict = None) -> np.ndarray:
+                          diffusion_result: dict | None = None) -> np.ndarray:
     """
     Extract and concatenate all feature groups for a single image.
     Total: 24 + 20 + 30 + 25 + 20 = 119 features
@@ -176,11 +178,12 @@ def normalize_features(F_train: np.ndarray,
 def feature_group_map() -> dict:
     """Returns dict: feature_name → group string."""
     groups = {}
-    for n in DIFFUSION_FEATURE_NAMES: groups[n] = 'Diffusion'
-    for n in FRACTAL_FEATURE_NAMES:   groups[n] = 'Fractal'
-    for n in ENTROPY_FEATURE_NAMES:   groups[n] = 'Entropy'
-    for n in TOPO_FEATURE_NAMES:      groups[n] = 'Topology'
-    for n in TEXTURE_FEATURE_NAMES:   groups[n] = 'Texture'
+    for names, group in [(DIFFUSION_FEATURE_NAMES, 'Diffusion'),
+                         (FRACTAL_FEATURE_NAMES,   'Fractal'),
+                         (ENTROPY_FEATURE_NAMES,   'Entropy'),
+                         (TOPO_FEATURE_NAMES,      'Topology'),
+                         (TEXTURE_FEATURE_NAMES,   'Texture')]:
+        groups.update(dict.fromkeys(names, group))
     return groups
 
 

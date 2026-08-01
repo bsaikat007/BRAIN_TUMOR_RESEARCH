@@ -4,21 +4,23 @@ Runtime, CPU usage, RAM usage, inference speed profiling.
 Compares NeuroDiffusion-XAI vs lightweight baseline methods.
 """
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
+import os
+import time
+import warnings
+
 import matplotlib.pyplot as plt
 import pandas as pd
-import time
-import os
 import psutil
-import warnings
+
 warnings.filterwarnings('ignore')
 
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.svm import SVC
-from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score
+from sklearn.preprocessing import StandardScaler
 
 
 # ─── System Resource Monitor ──────────────────────────────────────────────────

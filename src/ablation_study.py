@@ -4,23 +4,21 @@ Systematically evaluates classification performance with each physics
 feature group in isolation vs. the full fused feature set.
 """
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-import pandas as pd
 import os
 import time
 import warnings
+
+import matplotlib.pyplot as plt
+import pandas as pd
+
 warnings.filterwarnings('ignore')
 
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score
-
-from src.feature_fusion import (
-    DIFFUSION_FEATURE_NAMES, FRACTAL_FEATURE_NAMES, ENTROPY_FEATURE_NAMES,
-    TOPO_FEATURE_NAMES, TEXTURE_FEATURE_NAMES, ALL_FEATURE_NAMES
-)
 
 FONT = 'DejaVu Serif'
 DPI  = 300

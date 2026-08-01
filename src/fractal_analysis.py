@@ -4,15 +4,17 @@ Box-counting dimension, lacunarity, boundary irregularity,
 multiscale edge complexity.
 """
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-from scipy.ndimage import sobel, binary_erosion, label as ndlabel
-from skimage import filters, morphology, measure
-from skimage.feature import canny
 import os
 import warnings
+
+import matplotlib.pyplot as plt
+from skimage import filters, measure
+from skimage.feature import canny
+
 warnings.filterwarnings('ignore')
 
 
@@ -64,7 +66,7 @@ def box_counting_dimension(binary_image: np.ndarray,
 
 # ─── Lacunarity ───────────────────────────────────────────────────────────────
 def compute_lacunarity(binary_image: np.ndarray,
-                        box_sizes: list = None) -> np.ndarray:
+                        box_sizes: list | None = None) -> np.ndarray:
     """
     Lacunarity Λ(r) = (σ_M / μ_M)² where M is mass per box of size r.
     Measures textural heterogeneity / 'gappiness'.
@@ -123,7 +125,7 @@ def boundary_irregularity(binary_image: np.ndarray) -> dict:
 
 # ─── Multiscale Edge Complexity ───────────────────────────────────────────────
 def multiscale_edge_complexity(image: np.ndarray,
-                                sigmas: list = None) -> np.ndarray:
+                                sigmas: list | None = None) -> np.ndarray:
     """
     Compute edge complexity at multiple Gaussian scales.
     Returns array of edge density values at each sigma scale.
@@ -165,7 +167,7 @@ def extract_fractal_features(image: np.ndarray) -> np.ndarray:
         edges = np.logical_or(edges, (w * canny(img_norm, sigma=sigma)).astype(bool))
 
     # Box-counting
-    D_f, box_sizes, counts, log_s, log_n = box_counting_dimension(edges)
+    D_f, _box_sizes, _counts, log_s, log_n = box_counting_dimension(edges)
 
     # Lacunarity
     lac = compute_lacunarity(binary, box_sizes=[2, 4, 8, 16, 32])
@@ -232,7 +234,7 @@ def visualize_fractal_analysis(image: np.ndarray, output_path: str,
     binary    = (img_norm > threshold).astype(np.uint8)
     edges     = canny(img_norm, sigma=1.0)
 
-    D_f, box_sizes, counts, log_s, log_n = box_counting_dimension(edges)
+    D_f, _box_sizes, _counts, log_s, log_n = box_counting_dimension(edges)
     lac = compute_lacunarity(binary, box_sizes=[2, 4, 8, 16, 32])
 
     fig, axes = plt.subplots(1, 4, figsize=(16, 4))

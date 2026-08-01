@@ -4,14 +4,16 @@ Shannon, Rényi, and Tsallis entropy applied to wavelet coefficients,
 spatial textures, and diffusion fields.
 """
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-from scipy.stats import entropy as scipy_entropy
-import pywt
 import os
 import warnings
+
+import matplotlib.pyplot as plt
+import pywt
+
 warnings.filterwarnings('ignore')
 
 
@@ -155,7 +157,7 @@ def extract_entropy_features(image: np.ndarray,
 
     # Joint spatial-intensity entropy (2-D histogram)
     h, w = image.shape
-    xx, yy = np.meshgrid(np.linspace(0, 1, w), np.linspace(0, 1, h))
+    xx, _yy = np.meshgrid(np.linspace(0, 1, w), np.linspace(0, 1, h))
     joint_data = np.stack([image.ravel() / 255.0, xx.ravel()], axis=1)
     h2d, _, _ = np.histogram2d(joint_data[:, 0], joint_data[:, 1], bins=16)
     p2d = h2d.ravel() / (h2d.sum() + 1e-10)

@@ -15,25 +15,22 @@ Also computes:
 """
 
 import os
-import numpy as np
+
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
+import warnings
+
 import matplotlib.pyplot as plt
-import matplotlib.colors as mcolors
-from matplotlib.ticker import MaxNLocator
-from mpl_toolkits.mplot3d import Axes3D
 from scipy.ndimage import gaussian_filter, sobel
 from skimage.feature import canny
-from skimage import filters
-import warnings
+
 warnings.filterwarnings('ignore')
 
 # Internal modules
-from src.diffusion_physics import solve_diffusion_pde, compute_diffusion_coefficient
-from src.fractal_analysis  import compute_lacunarity, box_counting_dimension
-from src.entropy_engine    import local_entropy_map, _image_pdf, shannon_entropy
-from src.topology_analysis import compute_persistence, betti_numbers
-
+from src.diffusion_physics import solve_diffusion_pde
+from src.entropy_engine import _image_pdf, local_entropy_map, shannon_entropy
 
 # ─── Style constants ─────────────────────────────────────────────────────────
 CMAP_NDSM   = 'inferno'
@@ -66,7 +63,6 @@ def _diffusion_map(image: np.ndarray) -> tuple:
     """Returns (D_field, E_field) both in [0,1]."""
     result  = solve_diffusion_pde(image)
     u_final = result['final']
-    D_field = compute_diffusion_coefficient(u_final)
     gx = np.gradient(u_final, axis=1)
     gy = np.gradient(u_final, axis=0)
     E_field = 0.5 * (gx**2 + gy**2)
@@ -126,7 +122,7 @@ def _gradient_texture_map(image: np.ndarray) -> np.ndarray:
 
 # ─── NDSM Core ────────────────────────────────────────────────────────────────
 def compute_ndsm(image: np.ndarray,
-                  weights: dict = None) -> dict:
+                  weights: dict | None = None) -> dict:
     """
     Compute all component physics maps and fuse into NDSM.
 
@@ -168,7 +164,7 @@ def compute_ndsm(image: np.ndarray,
 
 # ─── NDCI Scalar Score ────────────────────────────────────────────────────────
 def compute_ndci(image: np.ndarray,
-                  ndsm_result: dict = None) -> dict:
+                  ndsm_result: dict | None = None) -> dict:
     """
     NeuroDiffusion Complexity Index (NDCI) — physics-grounded scalar score.
 
@@ -177,14 +173,12 @@ def compute_ndci(image: np.ndarray,
     Returns dict of sub-scores and composite NDCI.
     """
     from src.fractal_analysis import extract_fractal_features
-    from src.entropy_engine   import extract_entropy_features
     from src.topology_analysis import extract_topological_features
 
     if ndsm_result is None:
         ndsm_result = compute_ndsm(image)
 
     E_map   = ndsm_result['E_map']
-    H_map   = ndsm_result['H_map']
 
     # Sub-components
     e_mean  = float(E_map.mean())

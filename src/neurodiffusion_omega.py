@@ -26,27 +26,32 @@ figures/omega_outputs/
 """
 
 import os
-import numpy as np
+
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-import matplotlib.gridspec as gridspec
-import matplotlib.patches as mpatches
-import pandas as pd
 import warnings
+
+import matplotlib.patches as mpatches
+import matplotlib.pyplot as plt
+import pandas as pd
+
 warnings.filterwarnings('ignore')
 
-from scipy.ndimage import gaussian_filter, sobel, uniform_filter
+from scipy.ndimage import gaussian_filter, sobel
 from scipy.special import softmax
-from scipy.stats import entropy as scipy_entropy
-from skimage.feature import canny
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import StandardScaler
 
 from src.neurodiffusion_supremacy import (
-    _norm01, _diffusion_map, _fractal_map, _entropy_map,
-    _topology_map, _gradient_texture_map
+    _diffusion_map,
+    _entropy_map,
+    _fractal_map,
+    _gradient_texture_map,
+    _norm01,
+    _topology_map,
 )
 
 FONT    = 'DejaVu Serif'
@@ -106,14 +111,13 @@ def learn_class_weights(F_train: np.ndarray,
     raw_df        : pd.DataFrame  (module × class matrix)
     """
     classes     = sorted(label_map.keys())
-    n_classes   = len(classes)
     skf         = StratifiedKFold(n_splits=n_splits, shuffle=True,
                                    random_state=random_state)
     # Accumulate |coef| per (class, module)
     accum = {cls: {m: [] for m in LEARN_SLICES} for cls in classes}
 
-    for fold, (tr_idx, va_idx) in enumerate(skf.split(F_train, y_train)):
-        X_tr, X_va = F_train[tr_idx], F_train[va_idx]
+    for tr_idx, _va_idx in skf.split(F_train, y_train):
+        X_tr        = F_train[tr_idx]
         y_tr        = y_train[tr_idx]
 
         scaler = StandardScaler()
@@ -489,8 +493,6 @@ def plot_class_prototype_atlas(prototypes: dict, output_path: str):
         'Avg Topology\nDensity T(x,y)',
         'Ω Overlay on\nAvg MRI'
     ]
-    cmaps = ['gray', 'inferno', 'plasma', 'magma', 'viridis', None]
-
     fig, axes = plt.subplots(n_cls, n_cols,
                               figsize=(4.5 * n_cols, 4.5 * n_cls))
     if n_cls == 1:
@@ -566,7 +568,7 @@ def plot_omega_weight_heatmap(weight_df: pd.DataFrame,
     """
     import seaborn as sns
 
-    cols  = [c for c in LEARN_SLICES.keys() if c in weight_df.columns]
+    cols  = [c for c in LEARN_SLICES if c in weight_df.columns]
     df_hm = weight_df.set_index('Class')[cols].astype(float)
     df_hm.columns = [c.capitalize() for c in df_hm.columns]
 

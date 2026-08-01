@@ -8,15 +8,16 @@ Core PDE:  ∂u/∂t = D∇²u + R(u)
   R(u) — nonlinear reaction term (Fisher-KPP / logistic growth)
 """
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-import matplotlib.colors as mcolors
-from scipy.ndimage import laplace, gaussian_filter, sobel
-from scipy.signal import convolve2d
 import os
 import warnings
+
+import matplotlib.pyplot as plt
+from scipy.ndimage import sobel
+
 warnings.filterwarnings('ignore')
 
 
@@ -73,7 +74,7 @@ def solve_diffusion_pde(image: np.ndarray,
                          dt: float = DT,
                          n_steps: int = N_STEPS,
                          reaction_fn=reaction_fisher_kpp,
-                         snapshot_steps: list = None) -> dict:
+                         snapshot_steps: list | None = None) -> dict:
     """
     Integrate  ∂u/∂t = D(x,y)·∇²u + R(u)  via explicit Euler.
 
@@ -130,7 +131,7 @@ def extract_diffusion_features(image: np.ndarray) -> tuple:
     energy  = result['energy']
     flux    = result['flux']
 
-    from scipy.stats import skew, kurtosis
+    from scipy.stats import kurtosis, skew
 
     # Final field stats
     f_mean  = u_final.mean()
