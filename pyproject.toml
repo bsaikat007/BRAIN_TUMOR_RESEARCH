@@ -1,0 +1,21 @@
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "RUF"]
+ignore = [
+    "E402",    # module-level import after matplotlib.use('Agg')
+    "E501",    # long lines in plotting code
+    "E741",    # single-letter math variable names
+    "B008",
+    "B905",   # zip(strict=) not required here
+    "C408",   # dict() literals are used deliberately for plot kwargs
+    "RUF001", # mathematical unicode (Ω, ─) is intentional
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/__init__.py" = ["F401"]

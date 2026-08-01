@@ -4,28 +4,26 @@ Persistent homology, Betti numbers, persistence diagrams, barcode plots.
 Uses Gudhi (primary) with Ripser as fallback.
 """
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
+import importlib.util
 import os
 import warnings
+
+import matplotlib.pyplot as plt
+
 warnings.filterwarnings('ignore')
 
 
 # ─── Backend Detection ────────────────────────────────────────────────────────
 def _get_tda_backend():
     """Try Gudhi first, then Ripser."""
-    try:
-        import gudhi
+    if importlib.util.find_spec('gudhi') is not None:
         return 'gudhi'
-    except ImportError:
-        pass
-    try:
-        import ripser
+    if importlib.util.find_spec('ripser') is not None:
         return 'ripser'
-    except ImportError:
-        pass
     return None
 
 
@@ -296,7 +294,7 @@ def visualize_persistence_diagram(image: np.ndarray, output_path: str,
     # Persistence histogram
     ax3 = axes[2]
     all_pers = []
-    for dim, dgm in dgms.items():
+    for dgm in dgms.values():
         if len(dgm) == 0:
             continue
         finite = dgm[np.isfinite(dgm).all(axis=1)]

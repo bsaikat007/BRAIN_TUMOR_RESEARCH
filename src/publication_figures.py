@@ -3,15 +3,16 @@ NeuroDiffusion-XAI: Publication-Grade Figure Generator
 Elsevier-style scientific figures at 300 DPI.
 """
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
-import matplotlib.patheffects as pe
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 import os
 import warnings
+
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+
 warnings.filterwarnings('ignore')
 
 
@@ -188,7 +189,7 @@ def plot_feature_group_summary(group_sizes: dict, output_path: str):
     colors = ['#E63946', '#457B9D', '#2A9D8F', '#E9C46A', '#6A4C93']
 
     fig, ax = plt.subplots(figsize=(8, 7))
-    wedges, texts, autotexts = ax.pie(
+    wedges, _texts, autotexts = ax.pie(
         sizes,
         labels=None,
         colors=colors,

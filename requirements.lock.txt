@@ -1,0 +1,23 @@
+# Exact versions verified working on Python 3.10 (feature extraction smoke-tested).
+# Use this file to reproduce published results:
+#   pip install -r requirements.lock.txt
+numpy==2.2.1
+scipy==1.14.1
+opencv-python==5.0.0.93
+scikit-image==0.25.2
+scikit-learn==1.6.0
+matplotlib==3.10.0
+seaborn==0.13.2
+pandas==2.2.3
+xgboost==3.2.0
+lightgbm==4.7.0
+shap==0.49.1
+gudhi==3.13.0
+ripser==0.6.15
+persim==0.3.8
+Pillow==11.0.0
+tqdm==4.70.0
+psutil==6.1.1
+joblib==1.4.2
+PyWavelets==1.8.0
+statsmodels==0.14.6

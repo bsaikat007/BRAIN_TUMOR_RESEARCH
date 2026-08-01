@@ -27,23 +27,23 @@ manuscript/
 """
 
 import os
-import sys
-import time
 import platform
+import time
 import warnings
-import numpy as np
+
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
 import matplotlib.gridspec as gridspec
+import matplotlib.pyplot as plt
 import pandas as pd
 import psutil
+
 warnings.filterwarnings('ignore')
 
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import (accuracy_score, balanced_accuracy_score,
-                              f1_score, roc_auc_score)
+from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
 from sklearn.preprocessing import label_binarize
 
 FONT = 'DejaVu Serif'
@@ -79,10 +79,10 @@ def measure_module_runtimes(images: np.ndarray, n_samples: int = 10) -> dict:
     images. Returns dict {module: mean_time_per_image_seconds}.
     """
     from src.diffusion_physics import solve_diffusion_pde
-    from src.fractal_analysis   import extract_fractal_features
-    from src.entropy_engine      import extract_entropy_features
-    from src.topology_analysis   import extract_topological_features
-    from src.feature_fusion      import extract_texture_features
+    from src.entropy_engine import extract_entropy_features
+    from src.feature_fusion import extract_texture_features
+    from src.fractal_analysis import extract_fractal_features
+    from src.topology_analysis import extract_topological_features
 
     n_samples = min(n_samples, len(images))
     subset    = images[:n_samples]
@@ -102,8 +102,9 @@ def measure_module_runtimes(images: np.ndarray, n_samples: int = 10) -> dict:
         timings[mod_name] = elapsed / n_samples
 
     # Feature fusion overhead (just concatenation + scaling)
-    from src.feature_fusion import build_feature_matrix
     from sklearn.preprocessing import RobustScaler
+
+    from src.feature_fusion import build_feature_matrix
     t0    = time.perf_counter()
     F     = build_feature_matrix(subset, verbose=False)
     RobustScaler().fit_transform(F)
@@ -125,7 +126,9 @@ def measure_classifier_times(F_train: np.ndarray, y_train: np.ndarray,
     clf.predict(F_test)
     infer_t = (time.perf_counter() - t0) / len(F_test)
 
-    import joblib, io
+    import io
+
+    import joblib
     buf = io.BytesIO()
     joblib.dump(clf, buf)
     model_kb = buf.tell() / 1024
@@ -198,7 +201,6 @@ def plot_efficiency_dashboard(module_times: dict,
     wedge_labels = [f'Feature Extraction\n({extraction_total:.0f} ms)',
                     f'Overhead\n({other:.0f} ms)']
     wedge_colors = [PALETTE['ndxai'], PALETTE['neutral']]
-    valid = [s > 0 for s in wedge_sizes]
     ax3.pie([s for s, v in zip(wedge_sizes, wedge_labels) if wedge_sizes[0] > 0
              or wedge_sizes[1] > 0][:2],
             labels=wedge_labels, colors=wedge_colors,
@@ -363,9 +365,7 @@ def measure_subset_performance(F_train: np.ndarray, y_train: np.ndarray,
         clf  = RandomForestClassifier(n_estimators=200, n_jobs=-1,
                                        random_state=42,
                                        class_weight='balanced')
-        t0 = time.perf_counter()
         clf.fit(F_tr, y_train)
-        train_t = time.perf_counter() - t0
 
         preds = clf.predict(F_te)
         acc   = accuracy_score(y_test, preds)
@@ -514,7 +514,7 @@ def plot_explainability_comparison(output_path: str):
     for ri, row in enumerate(table_data):
         y = 9.4 - ri * 0.88
         if header:
-            for ci, (cell, cw) in enumerate(zip(row, col_w)):
+            for ci, (cell, _cw) in enumerate(zip(row, col_w)):
                 x = sum(col_w[:ci]) + 0.1
                 ax_t.text(x, y, cell, fontsize=8.5, fontfamily=FONT,
                           fontweight='bold', color='white',
@@ -523,7 +523,7 @@ def plot_explainability_comparison(output_path: str):
                                     ec='none', alpha=0.9))
             header = False
         else:
-            for ci, (cell, cw) in enumerate(zip(row, col_w)):
+            for ci, (cell, _cw) in enumerate(zip(row, col_w)):
                 x = sum(col_w[:ci]) + 0.1
                 bg = '#FAFAFA' if ri % 2 == 0 else '#F0F3F4'
                 fcolor = ('#1E8449' if ci == 2 and
@@ -552,7 +552,7 @@ def plot_explainability_comparison(output_path: str):
 
 def run_stability_test(F_train: np.ndarray, y_train: np.ndarray,
                         F_test: np.ndarray,  y_test: np.ndarray,
-                        seeds: list = None) -> pd.DataFrame:
+                        seeds: list | None = None) -> pd.DataFrame:
     """
     Repeat RF classification with different random seeds.
     Returns DataFrame with stability statistics.
@@ -561,7 +561,6 @@ def run_stability_test(F_train: np.ndarray, y_train: np.ndarray,
         seeds = [42, 7, 13, 99, 2024]
 
     rows     = []
-    n_cls    = len(np.unique(y_train))
     y_bin    = label_binarize(y_test, classes=sorted(np.unique(y_test)))
 
     for seed in seeds:
@@ -632,7 +631,7 @@ def plot_stability_boxplot(stability_df: pd.DataFrame,
                    color='#222222', s=35, zorder=5, alpha=0.7)
 
     # Annotate mean ± std
-    for i, (data, lbl) in enumerate(zip(data_list, labels), start=1):
+    for i, (data, _lbl) in enumerate(zip(data_list, labels), start=1):
         ax.text(i, data.max() + 0.008,
                 f'μ={data.mean():.3f}\nσ={data.std():.4f}',
                 ha='center', va='bottom', fontsize=8, fontfamily=FONT)
@@ -667,7 +666,6 @@ def plot_omega_complexity_distribution(omega_score_df: pd.DataFrame,
     """
     KDE + strip plot of Omega mean scores and NDCI by class.
     """
-    import seaborn as sns
 
     fig, axes = plt.subplots(1, 2, figsize=(16, 7))
     fig.suptitle(
@@ -677,9 +675,6 @@ def plot_omega_complexity_distribution(omega_score_df: pd.DataFrame,
     )
 
     class_order = ['glioma', 'meningioma', 'notumor', 'pituitary']
-    palette_sns = {c: list(PALETTE.values())[i]
-                   for i, c in enumerate(class_order)}
-
     # Panel 1: Omega mean distribution
     if omega_score_df is not None and 'omega_mean' in omega_score_df.columns:
         classes_present = [c for c in class_order

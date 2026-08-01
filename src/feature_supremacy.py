@@ -7,23 +7,25 @@ Ranks all 119 physics features by importance using multiple methods:
   - Combined supremacy score
 """
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
-import pandas as pd
 import os
 import warnings
+
+import matplotlib.patches as mpatches
+import matplotlib.pyplot as plt
+import pandas as pd
+
 warnings.filterwarnings('ignore')
 
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_selection import mutual_info_classif
 
 from src.feature_fusion import (
-    ALL_FEATURE_NAMES, DIFFUSION_FEATURE_NAMES, FRACTAL_FEATURE_NAMES,
-    ENTROPY_FEATURE_NAMES, TOPO_FEATURE_NAMES, TEXTURE_FEATURE_NAMES,
-    feature_group_map
+    ALL_FEATURE_NAMES,
+    feature_group_map,
 )
 
 FONT = 'DejaVu Serif'
@@ -68,10 +70,8 @@ def compute_shap_importance(model, F_train: np.ndarray,
             imp = np.mean([np.abs(s).mean(axis=0) for s in sv], axis=0)
         else:
             sv = np.array(sv)
-            if sv.ndim == 3:
-                imp = np.abs(sv).mean(axis=(0, 2))
-            else:
-                imp = np.abs(sv).mean(axis=0)
+            imp = (np.abs(sv).mean(axis=(0, 2)) if sv.ndim == 3
+                   else np.abs(sv).mean(axis=0))
         imp = imp.ravel()
         return imp / (imp.max() + 1e-10)
     except Exception as e:
@@ -146,8 +146,8 @@ def plot_supremacy_ranking(df: pd.DataFrame, output_path: str,
 
     # ── Left: Supremacy bar chart ──────────────────────────────────────────
     ax = axes[0]
-    bars = ax.barh(range(len(names)), scores, color=colors,
-                   edgecolor='white', linewidth=0.6, height=0.72)
+    ax.barh(range(len(names)), scores, color=colors,
+            edgecolor='white', linewidth=0.6, height=0.72)
 
     # Add RF and MI markers on top of each bar
     rf_norm = df_top['RF_Gini'].values

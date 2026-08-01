@@ -4,13 +4,16 @@ SHAP-based global and local explanations, feature attribution maps,
 contribution rankings per physics module.
 """
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-import pandas as pd
 import os
 import warnings
+
+import matplotlib.pyplot as plt
+import pandas as pd
+
 warnings.filterwarnings('ignore')
 
 try:
@@ -19,11 +22,7 @@ try:
 except ImportError:
     HAS_SHAP = False
 
-from src.feature_fusion import (
-    ALL_FEATURE_NAMES, DIFFUSION_FEATURE_NAMES, FRACTAL_FEATURE_NAMES,
-    ENTROPY_FEATURE_NAMES, TOPO_FEATURE_NAMES, TEXTURE_FEATURE_NAMES,
-    feature_group_map
-)
+from src.feature_fusion import feature_group_map
 
 
 # ─── SHAP Explainer Factory ───────────────────────────────────────────────────
@@ -142,13 +141,10 @@ def plot_shap_summary(shap_values, F: np.ndarray,
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
     try:
-        if isinstance(shap_values, list):
-            sv_plot = shap_values[0]
-        else:
-            sv_plot = shap_values
+        sv_plot = shap_values[0] if isinstance(shap_values, list) else shap_values
 
         X_plot = F[:sv_plot.shape[0]]
-        fig, ax = plt.subplots(figsize=(10, 8))
+        _fig, _ax = plt.subplots(figsize=(10, 8))
 
         shap.summary_plot(
             sv_plot, X_plot,
@@ -194,8 +190,8 @@ def plot_shap_bar(global_importance: np.ndarray, feature_names: list,
                   for n in names]
 
     fig, ax = plt.subplots(figsize=(10, 9))
-    bars = ax.barh(range(len(names)), values, color=bar_colors,
-                   edgecolor='white', linewidth=0.8, height=0.7)
+    ax.barh(range(len(names)), values, color=bar_colors,
+            edgecolor='white', linewidth=0.8, height=0.7)
     ax.set_yticks(range(len(names)))
     ax.set_yticklabels(names, fontsize=8, fontfamily='DejaVu Serif')
     ax.set_xlabel('Mean |SHAP value|', fontsize=10, fontfamily='DejaVu Serif')
@@ -265,7 +261,7 @@ def plot_group_importance(group_df: pd.DataFrame, output_path: str,
 
 def plot_waterfall(shap_values, F: np.ndarray, feature_names: list,
                     sample_idx: int, output_path: str,
-                    label_map: dict = None, true_class: int = None):
+                    label_map: dict | None = None, true_class: int | None = None):
     """Local SHAP waterfall for a single sample."""
     if not HAS_SHAP or shap_values is None:
         return
@@ -291,7 +287,7 @@ def plot_waterfall(shap_values, F: np.ndarray, feature_names: list,
             data=F[sample_idx],
             feature_names=feature_names
         )
-        fig, ax = plt.subplots(figsize=(10, 8))
+        _fig, _ax = plt.subplots(figsize=(10, 8))
         shap.waterfall_plot(exp_obj, max_display=20, show=False)
         plt.title(f'Local SHAP Explanation (sample {sample_idx})',
                   fontsize=12, fontfamily='DejaVu Serif', fontweight='bold')

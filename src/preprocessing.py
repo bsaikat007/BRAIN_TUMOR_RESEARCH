@@ -5,16 +5,18 @@ skull normalization, and adaptive histogram equalization.
 """
 
 import os
+
 import cv2
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-from pathlib import Path
-from scipy.ndimage import gaussian_filter, uniform_filter
-from skimage import exposure, filters, morphology, util
-from skimage.restoration import denoise_bilateral
 import warnings
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+from skimage import exposure
+
 warnings.filterwarnings('ignore')
 
 
@@ -125,7 +127,7 @@ def skull_normalization(image: np.ndarray) -> np.ndarray:
 # ─── Full Preprocessing ───────────────────────────────────────────────────────
 def preprocess_image(image_path: str,
                      save_intermediates: bool = False,
-                     output_dir: str = None) -> dict:
+                     output_dir: str | None = None) -> dict:
     """
     Full preprocessing pipeline for a single MRI image.
 
@@ -173,7 +175,7 @@ def preprocess_image(image_path: str,
 
 
 # ─── Batch Dataset Loading ────────────────────────────────────────────────────
-def load_dataset(data_root: str, max_per_class: int = None,
+def load_dataset(data_root: str, max_per_class: int | None = None,
                  verbose: bool = True) -> tuple:
     """
     Load and preprocess the entire dataset.

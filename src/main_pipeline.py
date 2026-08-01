@@ -9,67 +9,88 @@ Usage:
 """
 
 import argparse
+import json
 import os
 import sys
 import time
 import warnings
-import json
+
+import matplotlib
 import numpy as np
 import pandas as pd
-import matplotlib
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 
 warnings.filterwarnings('ignore')
 
 # Add project root to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.preprocessing      import load_dataset, generate_preprocessing_summary
-from src.diffusion_physics  import (visualize_diffusion_evolution,
-                                     visualize_diffusion_heatmap,
-                                     DIFFUSION_FEATURE_NAMES)
-from src.fractal_analysis   import (visualize_fractal_analysis,
-                                     FRACTAL_FEATURE_NAMES)
-from src.entropy_engine     import (visualize_entropy_analysis,
-                                     ENTROPY_FEATURE_NAMES)
-from src.topology_analysis  import (visualize_persistence_diagram,
-                                     TOPO_FEATURE_NAMES)
-from src.feature_fusion     import (build_feature_matrix, normalize_features,
-                                     visualize_correlation_matrix,
-                                     visualize_tsne, visualize_pca_variance,
-                                     ALL_FEATURE_NAMES, TEXTURE_FEATURE_NAMES)
-from src.classifier         import (train_all_models, plot_confusion_matrix,
-                                     plot_roc_curves, plot_model_comparison)
-from src.explainability     import (build_shap_explainer, compute_shap_values,
-                                     shap_global_importance, group_shap_importance,
-                                     plot_shap_summary, plot_shap_bar,
-                                     plot_group_importance, plot_waterfall)
-from src.benchmarking       import (run_full_benchmark, plot_benchmark_comparison,
-                                     plot_efficiency_radar)
-from src.publication_figures import (plot_framework_architecture,
-                                      plot_final_confusion_matrix,
-                                      plot_feature_group_summary)
-from src.neurodiffusion_supremacy import (
-    generate_class_supremacy, plot_physics_fingerprint,
-    plot_graphical_abstract, plot_vs_generic_ai, compute_ndci
+from src.ablation_study import plot_ablation_barplot, plot_ablation_delta, run_ablation
+from src.benchmarking import plot_benchmark_comparison, plot_efficiency_radar, run_full_benchmark
+from src.classifier import (
+    plot_confusion_matrix,
+    plot_model_comparison,
+    plot_roc_curves,
+    train_all_models,
 )
-from src.ablation_study import (
-    run_ablation, plot_ablation_barplot, plot_ablation_delta
+from src.diffusion_physics import (
+    DIFFUSION_FEATURE_NAMES,
+    visualize_diffusion_evolution,
+    visualize_diffusion_heatmap,
+)
+from src.entropy_engine import ENTROPY_FEATURE_NAMES, visualize_entropy_analysis
+from src.explainability import (
+    build_shap_explainer,
+    compute_shap_values,
+    group_shap_importance,
+    plot_group_importance,
+    plot_shap_bar,
+    plot_shap_summary,
+    plot_waterfall,
+    shap_global_importance,
+)
+from src.feature_fusion import (
+    ALL_FEATURE_NAMES,
+    TEXTURE_FEATURE_NAMES,
+    build_feature_matrix,
+    normalize_features,
+    visualize_correlation_matrix,
+    visualize_pca_variance,
+    visualize_tsne,
 )
 from src.feature_supremacy import (
-    build_supremacy_ranking, plot_supremacy_ranking,
-    plot_supremacy_heatmap
+    build_supremacy_ranking,
+    plot_supremacy_heatmap,
+    plot_supremacy_ranking,
+)
+from src.fractal_analysis import FRACTAL_FEATURE_NAMES, visualize_fractal_analysis
+from src.neurodiffusion_omega import (
+    PHYSICS_KEYS,
+    compute_class_prototype,
+    compute_omega_field,
+    compute_omega_sample_scores,
+    extract_batch_maps,
+    learn_class_weights,
+    plot_class_fingerprints,
+    plot_class_prototype_atlas,
+    plot_counterfactual_ablation,
+    plot_omega_weight_heatmap,
+)
+from src.neurodiffusion_supremacy import (
+    generate_class_supremacy,
+    plot_graphical_abstract,
+    plot_physics_fingerprint,
+    plot_vs_generic_ai,
 )
 from src.omega_efficiency_intelligence import run_efficiency_analysis
-from src.neurodiffusion_omega import (
-    learn_class_weights, compute_physics_maps, compute_omega_field,
-    compute_pcs, plot_class_fingerprints, plot_counterfactual_ablation,
-    compute_class_prototype, plot_class_prototype_atlas,
-    plot_omega_weight_heatmap, compute_omega_sample_scores,
-    extract_batch_maps, PHYSICS_KEYS
+from src.preprocessing import generate_preprocessing_summary, load_dataset
+from src.publication_figures import (
+    plot_feature_group_summary,
+    plot_final_confusion_matrix,
+    plot_framework_architecture,
 )
-
+from src.topology_analysis import TOPO_FEATURE_NAMES, visualize_persistence_diagram
 
 # ─── Paths ────────────────────────────────────────────────────────────────────
 ROOT        = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -104,7 +125,7 @@ def _save_results(obj: dict, name: str):
 
 
 # ─── Main Pipeline ────────────────────────────────────────────────────────────
-def run(max_per_class: int = None, n_splits: int = 5,
+def run(max_per_class: int | None = None, n_splits: int = 5,
         generate_sample_figs: bool = True,
         run_efficiency: bool = False):
 
@@ -126,7 +147,7 @@ def run(max_per_class: int = None, n_splits: int = 5,
 
     X_train, y_train, label_map, train_paths = load_dataset(
         TRAIN_DIR, max_per_class=max_per_class, verbose=True)
-    X_test,  y_test,  _,         test_paths  = load_dataset(
+    X_test,  y_test,  _,         _test_paths  = load_dataset(
         TEST_DIR, max_per_class=max_per_class, verbose=True)
 
     print(f"\n  Train: {X_train.shape}  Test: {X_test.shape}")
@@ -135,8 +156,8 @@ def run(max_per_class: int = None, n_splits: int = 5,
     # Preprocessing summary figure
     if generate_sample_figs and len(X_train) >= 4:
         # Collect raw samples (reload first 4 without preprocessing for viz)
+
         import cv2
-        from pathlib import Path
         raw_samples, proc_samples = [], []
         for i, path in enumerate(train_paths[:4]):
             raw  = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
@@ -207,15 +228,13 @@ def run(max_per_class: int = None, n_splits: int = 5,
     print(f"  Feature matrix: train {F_train.shape}, test {F_test.shape}")
 
     # Normalize
-    F_train_s, F_test_s, scaler = normalize_features(F_train, F_test)
+    F_train_s, F_test_s, _scaler = normalize_features(F_train, F_test)
 
     # Save feature matrices
     np.save(os.path.join(RESULTS_DIR, 'F_train.npy'), F_train)
     np.save(os.path.join(RESULTS_DIR, 'F_test.npy'),  F_test)
 
     # Feature visualisations
-    n_feat_names = ALL_FEATURE_NAMES[:F_train_s.shape[1]]
-
     visualize_correlation_matrix(
         F_train_s,
         os.path.join(FIGURES_DIR, '06a_feature_correlation.png'))
@@ -471,7 +490,7 @@ def run(max_per_class: int = None, n_splits: int = 5,
             sample_img  = bd['images'][0]
             sample_maps = bd['maps'][0]
             w_cls       = class_weights.get(
-                cls_name, {m: 0.2 for m in PHYSICS_KEYS})
+                cls_name, dict.fromkeys(PHYSICS_KEYS, 0.2))
             plot_counterfactual_ablation(
                 sample_img, sample_maps, w_cls,
                 cls_name.capitalize(),
@@ -496,7 +515,7 @@ def run(max_per_class: int = None, n_splits: int = 5,
         for _ri, _cn in enumerate(_classes_avail):
             _bd   = batch_data[_cn]
             _smaps = _bd['maps'][0]
-            _wc   = class_weights.get(_cn, {m: 0.2 for m in PHYSICS_KEYS})
+            _wc   = class_weights.get(_cn, dict.fromkeys(PHYSICS_KEYS, 0.2))
             for _ci, (_ak, _al) in enumerate(zip(ablate_keys, ablate_lbls)):
                 _ax = _axes[_ri, _ci]
                 if _ak is None:
@@ -529,7 +548,7 @@ def run(max_per_class: int = None, n_splits: int = 5,
                 continue
             imgs_arr = np.stack(bd['images'], axis=0)
             w_cls    = class_weights.get(
-                cls_name, {m: 0.2 for m in PHYSICS_KEYS})
+                cls_name, dict.fromkeys(PHYSICS_KEYS, 0.2))
             proto    = compute_class_prototype(
                 imgs_arr, bd['maps'], w_cls)
             prototypes[cls_name] = proto
@@ -560,7 +579,7 @@ def run(max_per_class: int = None, n_splits: int = 5,
             os.path.join(RESULTS_DIR, 'physics_consistency_scores.csv'),
             index=False)
         print(f"  Saved: {os.path.join(RESULTS_DIR, 'physics_consistency_scores.csv')}")
-        print(f"\n  Mean PCS by class:")
+        print("\n  Mean PCS by class:")
         print(pcs_df.groupby('class')['PCS'].mean().to_string())
 
     except Exception as e:
@@ -605,8 +624,8 @@ def run(max_per_class: int = None, n_splits: int = 5,
             if os.path.exists(_ndci_path):
                 _ndci_df = pd.read_csv(_ndci_path)
             # AUC from best model
+            from sklearn.metrics import f1_score, roc_auc_score
             from sklearn.preprocessing import label_binarize
-            from sklearn.metrics import roc_auc_score, f1_score
             _y_bin  = label_binarize(y_test,
                                       classes=sorted(np.unique(y_test)))
             try:
@@ -657,11 +676,11 @@ def run(max_per_class: int = None, n_splits: int = 5,
         f.write("=" * 60 + "\n")
         f.write("NeuroDiffusion-XAI — Final Results\n")
         f.write("=" * 60 + "\n\n")
-        f.write(f"Dataset\n")
+        f.write("Dataset\n")
         f.write(f"  Train size : {len(y_train)}\n")
         f.write(f"  Test size  : {len(y_test)}\n")
         f.write(f"  Classes    : {label_map}\n\n")
-        f.write(f"Feature Space\n")
+        f.write("Feature Space\n")
         f.write(f"  Total features : {F_train_s.shape[1]}\n")
         for grp, cnt in group_sizes.items():
             f.write(f"  {grp:12s}: {cnt} features\n")

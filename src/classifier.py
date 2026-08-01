@@ -4,28 +4,32 @@ XGBoost, Random Forest, SVM, LightGBM — CPU-only, no deep learning.
 Full cross-validation, confusion matrix, ROC, PR curves.
 """
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-import pandas as pd
 import os
 import time
 import warnings
+
+import matplotlib.pyplot as plt
+
 warnings.filterwarnings('ignore')
 
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.svm import SVC
-from sklearn.model_selection import StratifiedKFold, cross_val_predict
-from sklearn.metrics import (
-    accuracy_score, balanced_accuracy_score,
-    classification_report, confusion_matrix,
-    roc_curve, auc, precision_recall_curve,
-    average_precision_score
-)
-from sklearn.preprocessing import label_binarize
-from sklearn.utils.class_weight import compute_sample_weight
 import joblib
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import (
+    accuracy_score,
+    auc,
+    balanced_accuracy_score,
+    classification_report,
+    confusion_matrix,
+    roc_curve,
+)
+from sklearn.model_selection import StratifiedKFold
+from sklearn.preprocessing import label_binarize
+from sklearn.svm import SVC
+from sklearn.utils.class_weight import compute_sample_weight
 
 try:
     from xgboost import XGBClassifier
@@ -91,7 +95,7 @@ def evaluate_model_cv(model, X: np.ndarray, y: np.ndarray,
     fold_accs = []
 
     t_start = time.time()
-    for fold, (train_idx, val_idx) in enumerate(skf.split(X, y)):
+    for _fold, (train_idx, val_idx) in enumerate(skf.split(X, y)):
         X_tr, X_val = X[train_idx], X[val_idx]
         y_tr, y_val = y[train_idx], y[val_idx]
 
@@ -242,7 +246,6 @@ def plot_roc_curves(y_true: np.ndarray, y_proba: np.ndarray,
                     label_map: dict, output_path: str, title: str = ''):
     """Multi-class OvR ROC curves."""
     classes    = sorted(label_map.keys())
-    n_classes  = len(classes)
     y_bin      = label_binarize(y_true, classes=classes)
     colors     = ['#E63946', '#457B9D', '#2A9D8F', '#E9C46A']
 
