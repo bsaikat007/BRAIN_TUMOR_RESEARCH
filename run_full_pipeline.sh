@@ -7,7 +7,7 @@
 #   ./run_full_pipeline.sh --max_per_class 50 --no_supremacy
 # ============================================================
 
-set -uo pipefail
+set -o pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR" || exit 1
